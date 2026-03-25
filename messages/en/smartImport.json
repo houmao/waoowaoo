@@ -99,6 +99,8 @@
   "deleteEpisode": "Delete Episode",
   "upload": {
     "title": "Upload Raw Material",
+    "uploadDescription": "Drag and drop your file here or click to upload",
+    "uploadFormat": "Supports .txt, .docx formats, file size max 10MB",
     "subtitle": "AI engine is ready, automatic episode splitting and formatting",
     "maxWords": "(Max 30,000 words)",
     "textInput": "Enter Text Content",

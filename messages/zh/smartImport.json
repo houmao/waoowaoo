@@ -99,6 +99,8 @@
   "deleteEpisode": "删除剧集",
   "upload": {
     "title": "上传原始素材",
+    "uploadDescription": "拖拽文件到此处或点击上传",
+    "uploadFormat": "支持 .txt, .docx 格式，建议文件大小不超过 10MB",
     "subtitle": "AI 引擎已准备就绪，一键自动分集与格式化",
     "maxWords": "（最大支持 3 万字）",
     "textInput": "输入文本内容",

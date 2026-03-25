@@ -76,7 +76,7 @@ function NovelPromotionWorkspaceContent(props: NovelPromotionWorkspaceProps) {
 
   return (
     <div>
-      <AnimatedBackground />
+      {/* <AnimatedBackground /> */}
 
       <WorkspaceHeaderShell
         isSettingsModalOpen={vm.ui.isSettingsModalOpen}

@@ -195,22 +195,22 @@ export function EpisodeSelector({
     projectName
 }: EpisodeSelectorProps) {
     const t = useTranslations('common')
-    const [isOpen, setIsOpen] = useState(false)
+    const [isOpen, setIsOpen] = useState(true)
     const [editingId, setEditingId] = useState<string | null>(null)
     const [editingName, setEditingName] = useState('')
     const [deletingId, setDeletingId] = useState<string | null>(null)
     const currentEp = episodes.find(e => e.id === currentId) || episodes[0]
     const menuRef = useRef<HTMLDivElement>(null)
 
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-                setIsOpen(false)
-            }
-        }
-        document.addEventListener('mousedown', handleClickOutside)
-        return () => document.removeEventListener('mousedown', handleClickOutside)
-    }, [])
+    // useEffect(() => {
+    //     const handleClickOutside = (event: MouseEvent) => {
+    //         if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+    //             setIsOpen(false)
+    //         }
+    //     }
+    //     document.addEventListener('mousedown', handleClickOutside)
+    //     return () => document.removeEventListener('mousedown', handleClickOutside)
+    // }, [])
 
     if (!currentEp) return null
 
@@ -297,7 +297,7 @@ export function EpisodeSelector({
                                             onClick={() => {
                                                 onDelete?.(ep.id)
                                                 setDeletingId(null)
-                                                setIsOpen(false)
+                                                // setIsOpen(false)
                                             }}
                                             className="px-2 py-1 rounded-lg bg-[var(--glass-tone-danger-fg)] text-white text-xs font-medium hover:opacity-90 transition-opacity"
                                         >
@@ -322,7 +322,10 @@ export function EpisodeSelector({
                                         }`}
                                 >
                                     <button
-                                        onClick={() => { onSelect(ep.id); setIsOpen(false); }}
+                                        onClick={() => { 
+                                            onSelect(ep.id); 
+                                            // setIsOpen(false); 
+                                        }}
                                         className="flex-1 flex items-center gap-3 text-left"
                                     >
                                         <div className={`w-2 h-10 rounded-full ${statusColor}`} />

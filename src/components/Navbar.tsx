@@ -125,7 +125,7 @@ export default function Navbar() {
                     {t('profile')}
                   </Link>
                   <LanguageSwitcher />
-                  <a
+                  {/* <a
                     href={downloadLogsHref}
                     download
                     className="text-sm text-[var(--glass-text-secondary)] hover:text-[var(--glass-text-primary)] font-medium transition-colors flex items-center gap-1"
@@ -133,7 +133,7 @@ export default function Navbar() {
                   >
                     <AppIcon name="download" className="w-4 h-4" />
                     {t('downloadLogs')}
-                  </a>
+                  </a> */}
                 </>
 
               ) : (
