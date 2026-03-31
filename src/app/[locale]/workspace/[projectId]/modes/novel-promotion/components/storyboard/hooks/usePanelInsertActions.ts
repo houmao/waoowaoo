@@ -1,3 +1,8 @@
+/*
+ * @Description: 插入分镜
+ * @Date: 2026-03-27 09:56:09
+ * @Version: 1.0.0
+ */
 'use client'
 import { logInfo as _ulogInfo, logError as _ulogError } from '@/lib/logging/core'
 import { useTranslations } from 'next-intl'
@@ -36,6 +41,7 @@ export function usePanelInsertActions({
         _ulogInfo(`[Insert Panel] 占位分镜已创建: #${result.panelNumber}，后台生成内容...`)
         setInsertingAfterPanelId(null)
         await onRefresh()
+        console.log('ceshi', '插入分镜任务完成');
 
         ; (async () => {
           try {

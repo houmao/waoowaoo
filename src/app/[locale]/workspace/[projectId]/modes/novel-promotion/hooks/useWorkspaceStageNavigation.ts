@@ -1,3 +1,8 @@
+/*
+ * @Description: 工作空间阶段导航
+ * @Date: 2026-03-27 09:56:09
+ * @Version: 1.0.0
+ */
 'use client'
 
 import type { NovelPromotionPanel } from '@/types/project'
