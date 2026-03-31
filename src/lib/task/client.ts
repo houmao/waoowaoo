@@ -90,6 +90,10 @@ export async function waitForTaskResult(
         throw new TaskNotFoundError(`Task not found: ${taskId}`);
       }
 
+      if (task.errorMessage) {
+        throw new Error(task.errorMessage);
+      }
+
       onTaskUpdate?.(task);
 
       // 状态判断

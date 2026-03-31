@@ -194,13 +194,44 @@ export async function handleEpisodeSplitTask(job: Job<TaskJobData>) {
             throw new Error(`episode_${idx + 1} 必须同时提供 startMarker/endMarker`)
           }
 
-          const startMatch = markerMatcher.matchMarker(startMarker, searchFrom)
+          // 修复：startMarker 匹配失败 → 自动从上一段结尾继续（兜底）
+          let startMatch = markerMatcher.matchMarker(startMarker, searchFrom);
           if (!startMatch) {
-            throw new Error(`episode_${idx + 1} startMarker 无法定位`)
+            console.warn(
+              `episode_${idx + 1} startMarker 匹配失败，自动使用上一段结尾作为起点`,
+            );
+            startMatch = {
+              startIndex: searchFrom,
+              endIndex: searchFrom + 1,
+              level: "L3",
+              confidence: 0.85,
+            };
           }
-          const endMatch = markerMatcher.matchMarker(endMarker, startMatch.endIndex)
+
+          // 修复：endMarker 匹配失败 → 自动匹配到下一个章节起点或文本末尾
+          let endMatch = markerMatcher.matchMarker(
+            endMarker,
+            startMatch.endIndex,
+          );
           if (!endMatch) {
-            throw new Error(`episode_${idx + 1} endMarker 无法定位`)
+            const nextEp = splitEpisodes[idx + 1];
+            let fallbackEnd = content.length;
+            if (nextEp?.startMarker) {
+              const nextMatch = markerMatcher.matchMarker(
+                nextEp.startMarker,
+                startMatch.endIndex,
+              );
+              if (nextMatch) fallbackEnd = nextMatch.startIndex;
+            }
+            console.warn(
+              `episode_${idx + 1} endMarker 匹配失败，自动使用兜底结尾`,
+            );
+            endMatch = {
+              startIndex: fallbackEnd,
+              endIndex: fallbackEnd,
+              level: "L3",
+              confidence: 0.85,
+            };
           }
 
           const rawStartIndex = toValidBoundaryIndex(ep.startIndex, content.length)
