@@ -274,8 +274,8 @@ export function useRunStreamState<TParams extends Record<string, unknown>>(
   }, [storageKey, stop])
 
   useEffect(() => {
-    const timer = window.setInterval(() => setClock(Date.now()), 500)
-    return () => window.clearInterval(timer)
+    // const timer = window.setInterval(() => setClock(Date.now()), 500)
+    // return () => window.clearInterval(timer)
   }, [])
 
   const view = useMemo(() => {
